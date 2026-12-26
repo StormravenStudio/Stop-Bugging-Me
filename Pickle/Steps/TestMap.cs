@@ -22,7 +22,7 @@ namespace StopBuggingMe.Steps
     public class TestMap
     {
         /// <summary>Bump whenever the build changes, so an old save is rebuilt.</summary>
-        private const int DefinitionVersion = 1;
+        private const int DefinitionVersion = 2;
 
         private const int WorldSeed = 20261226;
         internal const int MapSize = 200;
@@ -128,10 +128,15 @@ namespace StopBuggingMe.Steps
             // Let the drop pods land first, so nothing arrives after the map has been shaped.
             await RunUntilColonistsLanded(ctx);
 
-            await OnMain(() => ShapeTheMap(ctx));
+            List<Pawn> colonists = await OnMain(() => ShapeTheMap(ctx));
             await ctx.WaitFrames(5);
             await QuietWhenInControl(ctx);
-            await OnMain(() => RequireDefinition(ctx, "building the test colony"));
+            await OnMain(() =>
+            {
+                // Again, in the same call as the check: something may have spawned a pawn since the map was shaped.
+                RemovePawnsExcept(Find.CurrentMap, colonists, "after the map was shaped");
+                RequireDefinition(ctx, "building the test colony");
+            });
 
             File.Delete(files.LoadCopy);
             await OnMain(() => GameDataSaveLoader.SaveGame(SaveName));
@@ -227,6 +232,39 @@ namespace StopBuggingMe.Steps
             {
                 await ctx.WaitFrames(1);
             }
+
+            // Running out of ticks must not pass for a landing: a late pod would bring pawns after the map is shaped.
+            ctx.Require(stableFor >= StableTicks, $"building the test colony: the colonists had not landed after {MaxTicks} ticks: "
+                + await OnMain(() => string.Join(", ", Find.CurrentMap.listerThings.AllThings.Where(IsArrivalVehicle).Select(DescribeThing))));
+        }
+
+        private static string DescribeThing(Thing t) => $"{t.def.defName} at {t.Position}";
+
+        private static string DescribePawn(Pawn p) =>
+            $"{p.LabelShort} (kind {p.kindDef?.defName}, faction {p.Faction?.def.defName ?? "none"}, at {p.Position})";
+
+        /// <summary>Destroys every spawned pawn not in <paramref name="keep"/> and logs what it was. Repeated,
+        /// because removing one pawn can put another on the map. Main thread only.</summary>
+        private static void RemovePawnsExcept(Map map, ICollection<Pawn> keep, string when)
+        {
+            const int Passes = 5;
+            for (int pass = 0; pass < Passes; pass++)
+            {
+                List<Pawn> others = map.mapPawns.AllPawnsSpawned.Where(p => !keep.Contains(p)).ToList();
+                if (others.Count == 0)
+                {
+                    return;
+                }
+
+                Log.Message($"{LogPrefix}removing pawns {when}: " + string.Join(", ", others.Select(DescribePawn)));
+                foreach (Pawn p in others)
+                {
+                    if (!p.Destroyed)
+                    {
+                        p.Destroy(DestroyMode.Vanish);
+                    }
+                }
+            }
         }
 
         private static bool IsArrivalVehicle(Thing t)
@@ -236,13 +274,11 @@ namespace StopBuggingMe.Steps
         }
 
         /// <summary>All in one frame, so the game never sees a colony without colonists.</summary>
-        private static void ShapeTheMap(PickleContext ctx)
+        private static List<Pawn> ShapeTheMap(PickleContext ctx)
         {
             Map map = Find.CurrentMap;
-            foreach (Pawn p in map.mapPawns.AllPawnsSpawned.ToList())
-            {
-                p.Destroy(DestroyMode.Vanish);
-            }
+            var colonists = new List<Pawn>();
+            RemovePawnsExcept(map, colonists, "before shaping the map");
 
             // Whatever map generation set up to go off later, an ancient danger of its own included.
             foreach (Thing t in map.listerThings.AllThings.Where(IsMapTrigger).ToList())
@@ -261,7 +297,11 @@ namespace StopBuggingMe.Steps
                 pawn.workSettings.EnableAndInitialize();
                 // Drafted colonists stay where they are until a step orders them.
                 pawn.drafter.Drafted = true;
+                colonists.Add(pawn);
             }
+
+            // Clearing the area may have released pawns that something was holding.
+            RemovePawnsExcept(map, colonists, "after clearing the area");
 
             foreach (Letter letter in Find.LetterStack.LettersListForReading.ToList())
             {
@@ -269,6 +309,7 @@ namespace StopBuggingMe.Steps
             }
 
             Find.CameraDriver.JumpToCurrentMapLoc(ColonistCells[1]);
+            return colonists;
         }
 
         private static bool IsMapTrigger(Thing t) => t is RectTrigger || t is SignalAction;
@@ -340,26 +381,33 @@ namespace StopBuggingMe.Steps
             }
             else
             {
-                if (Area.Cells.Any(c => c.Fogged(map) || !c.Standable(map)))
+                List<IntVec3> blocked = Area.Cells.Where(c => c.Fogged(map) || !c.Standable(map)).ToList();
+                if (blocked.Count > 0)
                 {
-                    problems.Add("the test area has fog or cells nobody can stand on");
+                    IntVec3 first = blocked[0];
+                    problems.Add($"the test area has {blocked.Count} cells with fog or that nobody can stand on, the first at {first} "
+                        + $"(fogged {first.Fogged(map)}, terrain {first.GetTerrain(map).defName}, "
+                        + $"things: {string.Join(", ", first.GetThingList(map).Select(t => t.def.defName))})");
                 }
 
                 List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned.ToList();
                 if (colonists.Count != ColonistCells.Length || !colonists.All(p => IsHealthy(p) && p.Drafted))
                 {
-                    problems.Add($"expected {ColonistCells.Length} healthy drafted colonists, found {colonists.Count}");
+                    problems.Add($"expected {ColonistCells.Length} healthy drafted colonists, found {colonists.Count}: "
+                        + string.Join(", ", colonists.Select(p => $"{DescribePawn(p)} healthy {IsHealthy(p)} drafted {p.Drafted}")));
                 }
 
-                if (map.mapPawns.AllPawnsSpawned.Count != colonists.Count)
+                List<Pawn> others = map.mapPawns.AllPawnsSpawned.Where(p => !colonists.Contains(p)).ToList();
+                if (others.Count > 0)
                 {
-                    problems.Add("there are other pawns on the map");
+                    problems.Add($"there are {others.Count} other pawns on the map: " + string.Join(", ", others.Select(DescribePawn)));
                 }
             }
 
-            if (map.listerThings.AllThings.Any(IsMapTrigger))
+            List<Thing> triggers = map.listerThings.AllThings.Where(IsMapTrigger).ToList();
+            if (triggers.Count > 0)
             {
-                problems.Add("there is a map trigger on the map");
+                problems.Add("there are map triggers on the map: " + string.Join(", ", triggers.Select(DescribeThing)));
             }
 
             if (!Find.FactionManager.AllFactions.Any(f => !f.Hidden && !f.defeated && f.def.humanlikeFaction && f.HostileTo(Faction.OfPlayer)))
