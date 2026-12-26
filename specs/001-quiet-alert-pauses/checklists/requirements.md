@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,6 +31,6 @@
 
 ## Notes
 
-- One marker is left, FR-011 (the pause as the caravan enters a hunt map). Only the customer can answer
-  it; it goes to her in `/speckit-clarify`. The spec has a default, and only User Story 4 depends on it.
+- FR-011 (the pause as the caravan enters a hunt map) uses the default, by the owner's decision of
+  2026-12-26. The customer was asked and may still change it; only User Story 4 depends on it.
 - Harmony is named as a dependency because the PRD names it. Technical findings are in `research.md`.

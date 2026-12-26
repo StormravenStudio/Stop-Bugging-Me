@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-26
 
-**Status**: Draft
+**Status**: Ready to build (owner's decision, 2026-12-26; the customer has not reviewed the scenarios yet)
 
 **Input**: `docs/PRD.md` (approved by the customer on 2026-12-25): a small personal mod that lets the
 player choose which alerts are allowed to pause the game, starting with the discovery of an ancient
@@ -172,10 +172,8 @@ The player adds the mod to a colony that is already running, or takes it out aga
 - **FR-010**: When Isekai Creatures is not loaded, its alert MUST NOT be listed, nothing about it may be
   logged as an error, and a choice made earlier MUST be kept for when it is loaded again.
 - **FR-011**: The pause the game itself makes when a caravan enters a newly made map MUST stay as it is.
-  [NEEDS CLARIFICATION: on a monster hunt the game pauses twice, first as the caravan enters the map (the
-  game's own pause for such maps) and again when the creature notices it. Does the customer want only the
-  second one gone, or both on these hunts? Asked on 2026-12-26. Until the customer answers, the default
-  holds: only the second.]
+  On a monster hunt that means the pause on arrival stays and only the later "Engaged" pause goes (a
+  default, see Clarifications).
 - **FR-012**: An alert that can't be recognised MUST pause as normal, with one log line at most.
 - **FR-013**: The mod MUST NOT store anything in a save, and MUST be safe to add to and remove from a
   game in progress.
@@ -229,6 +227,16 @@ The player adds the mod to a colony that is already running, or takes it out aga
   be quieted without touching that mod, and it's a small addition, so it goes into the first version as
   its own story (User Story 4).
 
-**Open, with the customer** (asked 2026-12-26): on a monster hunt, should the pause as the caravan enters
-the map go too, or only the one when the creature notices it? Only FR-011 and User Story 4 depend on the
-answer; the other stories don't wait for it.
+### Session 2026-12-26 (the owner's decision to build with the defaults)
+
+The owner decided to build all of it now, without waiting for the customer's reply. These are the owner's
+defaults, **not the customer's approval**. If the customer later wants something different, it's taken in
+then, and the customer still tries the mod before it counts as finished.
+
+- Q: Are the scenarios right? → A: Build user stories 1 to 5 and the edge cases as written.
+- Q: On a monster hunt the game pauses twice, as the caravan enters the map and when the creature notices
+  it. Which goes? → A: Only the second ("Engaged"). The arrival pause stays (FR-011).
+- Q: What does the options page look like? → A: As in mockup round 1: a short explanation, one row per
+  alert with the game's tick or cross, and a closing line saying that alerts not on the list pause as
+  usual. Both alerts start with their pause off. The exact text is in `contracts/options-page.md`.
+- The arrival pause and the page's wording must stay easy to change.
