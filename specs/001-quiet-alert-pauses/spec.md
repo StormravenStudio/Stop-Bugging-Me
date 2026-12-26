@@ -174,7 +174,8 @@ The player adds the mod to a colony that is already running, or takes it out aga
 - **FR-011**: The pause the game itself makes when a caravan enters a newly made map MUST stay as it is.
   [NEEDS CLARIFICATION: on a monster hunt the game pauses twice, first as the caravan enters the map (the
   game's own pause for such maps) and again when the creature notices it. Does the customer want only the
-  second one gone, or both on these hunts? Default: only the second.]
+  second one gone, or both on these hunts? Asked on 2026-12-26. Until the customer answers, the default
+  holds: only the second.]
 - **FR-012**: An alert that can't be recognised MUST pause as normal, with one log line at most.
 - **FR-013**: The mod MUST NOT store anything in a save, and MUST be safe to add to and remove from a
   game in progress.
@@ -227,3 +228,7 @@ The player adds the mod to a colony that is already running, or takes it out aga
   Creatures sends the "Engaged" alert, the same way the game sends its own; not the guild add-on. It can
   be quieted without touching that mod, and it's a small addition, so it goes into the first version as
   its own story (User Story 4).
+
+**Open, with the customer** (asked 2026-12-26): on a monster hunt, should the pause as the caravan enters
+the map go too, or only the one when the creature notices it? Only FR-011 and User Story 4 depend on the
+answer; the other stories don't wait for it.
