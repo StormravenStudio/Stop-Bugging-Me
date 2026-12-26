@@ -74,10 +74,12 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 **Independent test**: spec.md, User Story 4.
 
-- [ ] T021 [US4] Build a test setup with Isekai Leveling (3657580708), Isekai Creatures (3757560461) and this mod in `E:/RimWorldDev/_investigations/sbm-isekai/` (environment-engineer). An earlier setup didn't load them from the Steam folder; settle that first
+- [x] T021 [US4] Build a test setup with Isekai Leveling (3657580708), Isekai Creatures (3757560461) and this mod in `E:/RimWorldDev/_investigations/sbm-isekai/` (environment-engineer). An earlier setup didn't load them from the Steam folder; settle that first
+  - 2026-12-26: built. A leftover link to an older download of Isekai Leveling had duplicated it; with that removed both load from the Steam folder
 - [x] T022 [US4] Add the `IsekaiHuntEngaged` entry to `Source/Alerts/AlertList.cs`, matched by its text (R2) and shown only when its mod is loaded (R4), with the start-up check of its text key in `Source/Startup.cs`
 - [x] T023 [US4] Steps in `Pickle/Steps/IsekaiSteps.cs`: the "Engaged", "Incoming" and "Raid" letters from the other mod's own text keys, without a reference to its assembly. First check in its code which letter type "Incoming" and "Raid" use: US4.3 expects a pause only if that type pauses without this mod
-- [ ] T024 [US4] `isekai-hunt.feature`, `loads-cleanly.feature` and the Isekai scenario of `looks.feature` pass in that setup (`-Filter @isekai`, 0 skipped); all of `options.feature` passes in the base setup, FR-006 and FR-010 included
+- [x] T024 [US4] `isekai-hunt.feature`, `loads-cleanly.feature` and the Isekai scenario of `looks.feature` pass in that setup (`-Filter @isekai`, 0 skipped); all of `options.feature` passes in the base setup, FR-006 and FR-010 included
+  - 2026-12-26: Isekai setup 12/12, 0 skipped. Base setup: options 8/8, other-alerts 10/10, loads-cleanly 3 passed and 1 Isekai skipped, looks 2 passed and 3 Isekai skipped
 
 ## Phase 7: Polish
 
