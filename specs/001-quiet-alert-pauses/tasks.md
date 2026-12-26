@@ -29,7 +29,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [x] T007 Create `Source/Alerts/ListedAlert.cs` and `Source/Alerts/AlertList.cs` with the `AncientDanger` entry, as in data-model.md, ListedAlert (`ListedAlert.Id`, `ListedAlert.PausesByDefault`, `ListedAlert.RequiredPackageId`)
 - [x] T008 Create `Source/StopBuggingMeSettings.cs` with `MayPause` and `SetMayPause`, as in data-model.md, StopBuggingMeSettings (`StopBuggingMeSettings.choices`), and `Source/StopBuggingMeMod.cs` that loads it (no page yet)
 - [x] T009 Create `Source/Patches/PausePatches.cs` with the three patches in plan.md, and apply them in `Source/Startup.cs`, `Pause()` first. Null-check each target; one log line for a missing one, and the alerts that depend on it then pause
-- [ ] T010 Settle the inlining risk (R1): build only the steps listed under "Needed early" in contracts/test-steps.md (in the files T011, T012 and T016 name), then run US1.1 of `Pickle/Features/ancient-danger.feature` and US2.1 of `other-alerts.feature`, and write the result into `specs/001-quiet-alert-pauses/research.md`. If `Pause()` is bypassed, use the transpiler described in R1
+- [x] T010 Settle the inlining risk (R1): build only the steps listed under "Needed early" in contracts/test-steps.md (in the files T011, T012 and T016 name), then run US1.1 of `Pickle/Features/ancient-danger.feature` and US2.1 of `other-alerts.feature`, and write the result into `specs/001-quiet-alert-pauses/research.md`. If `Pause()` is bypassed, use the transpiler described in R1
 
 **Checkpoint**: push the branch, open the draft PR.
 

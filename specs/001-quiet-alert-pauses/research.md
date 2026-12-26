@@ -79,6 +79,11 @@ patch. `ReceiveLetter` is itself patched, so it should be compiled after `Pause(
 first, and prove it in the running game in phase 2 before building on it.
 **If it fails:** a transpiler on `ReceiveLetter` that swaps the one `Pause()` call for our own method.
 
+**Result (2026-12-26, in the running game, task T010):** the patch works; `Pause()` isn't bypassed, so no
+transpiler. US1.1 of `ancient-danger.feature` passed (the message arrived with the automatic pause on
+"major threats", and the game kept running), and US2.1 of `other-alerts.feature` passed (a raid still
+paused). Base test setup: this mod and what testing needs, no other authors' mods.
+
 **Rejected:**
 - Unpausing afterwards: could cancel a raid's pause and loses the earlier speed (section 2).
 - Changing `Prefs.AutomaticPauseMode` during the call: it's the player's option (FR-008), and its getter
