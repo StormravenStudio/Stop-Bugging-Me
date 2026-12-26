@@ -85,7 +85,8 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 - [x] T025 [P] Update `README.md`, and the description in `About/About.xml`: it covers two alerts now
 - [x] T026 [P] Record the monster hunt and the owner's defaults in `docs/PRD.md` (sections 5.3, 6 and the log), marked as not yet seen by the customer
-- [ ] T027 Check another language by hand (quickstart.md, By hand 3) and record the result here
+- [x] T027 Check another language by hand (quickstart.md, By hand 3) and record the result here
+  - 2026-12-26: checked by a Pickle run instead of by hand, with the game set to German: all 8 ancient danger scenarios passed (no pause, message unchanged), and the options page opens. The mod has English text only, so its lines fall back to English
 - [ ] T028 Code review and security review, findings fixed
 - [ ] T029 The full test run passes in the base setup (only the 12 Isekai scenarios skipped), `-Filter @isekai` passes in the Isekai setup with 0 skipped, and the look check: every state of the options page matches mockup round 1
 
