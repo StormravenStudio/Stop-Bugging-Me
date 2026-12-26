@@ -78,14 +78,14 @@ _The monster hunt entry is the owner's decision (2026-12-26), not yet seen or ap
 
 - **What causes the pause?** It may be the game's own automatic pause option or another mod. We check that first. If it's another mod, we report back before building.
 - **How does the list grow?** Either we add alerts one at a time, or the mod finds all the kinds of alerts by itself, those from other mods included, and makes the list from them. We size both before building. If the second is about as quick, it can go into the first version.
-- **The Isekai monster hunt (next on the list):** which of the Isekai mods causes the pause, and can it be switched off from our side? The customer thinks it's Creatures, maybe the Adventure Guild. We check, and we don't change those mods. If it turns out to be easy, it can go into the first version. We decide.
+- **The Isekai monster hunt (now in v1, see the 2026-12-26 entry below):** which of the Isekai mods causes the pause, and can it be switched off from our side? The customer thinks it's Creatures, maybe the Adventure Guild. We check, and we don't change those mods. If it turns out to be easy, it can go into the first version. We decide.
 
 **Assumptions we're running with (flag any you disagree with):**
 - Only the discovery message is changed. Anything that happens when you open the ancient danger still pauses as it does now.
 
 ## 10. Out of Scope / Future Considerations
 
-- **Isekai monster hunts** (customer, 2026-12-25): on a quest to hunt down a monster, the game pauses when the caravan arrives and the creature spots it. No pause there, please. First in line after ancient dangers. Because the customer asked for it, its pause starts switched off.
+- **Isekai monster hunts** (customer, 2026-12-25): on a quest to hunt down a monster, the game pauses when the caravan arrives and the creature spots it. No pause there, please. Now in v1 by the owner's decision of 2026-12-26 (below). Because the customer asked for it, its pause starts switched off.
 - **More alerts in the list,** added one at a time or found automatically (we suggested it, 2026-12-25).
 - 2026-12-25: Request received and clarified with the customer, who asked for it as a quick personal mod for ancient dangers only, not for the Workshop.
 - 2026-12-25: Approved by the customer, with the options page and the wider scope. It starts once the Aetheric Wonders test build is out.
