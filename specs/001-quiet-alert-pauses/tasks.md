@@ -41,8 +41,8 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 - [x] T011 [US1] Steps in `Pickle/Steps/AncientDangerSteps.cs`: place the game's own trigger and letter action, walk a colonist in, compare title, text, type, sound and jump target with the game's own
 - [x] T012 [P] [US2] Steps in `Pickle/Steps/PauseSteps.cs`: set the speed and the automatic pause option (and put it back), read speed and pause, fire a raid, send another major threat letter, two alerts in the same moment in either order
-- [ ] T013 [US1] `ancient-danger.feature` passes; fix what it finds in `Source/Patches/PausePatches.cs`
-- [ ] T014 [US2] `other-alerts.feature` passes, including a letter titled "Ancient danger" from another source, which must pause. US2.5 uses the options page, so it's left for T017
+- [x] T013 [US1] `ancient-danger.feature` passes; fix what it finds in `Source/Patches/PausePatches.cs`
+- [x] T014 [US2] `other-alerts.feature` passes, including a letter titled "Ancient danger" from another source, which must pause. US2.5 uses the options page, so it's left for T017
 
 **Checkpoint**: usable on its own (MVP).
 
