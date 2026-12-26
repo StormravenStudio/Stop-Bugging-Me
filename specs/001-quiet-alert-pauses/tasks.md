@@ -52,8 +52,8 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 **Independent test**: spec.md, User Story 3.
 
-- [ ] T015 [US3] Draw the page in `Source/StopBuggingMeMod.cs` as in contracts/options-page.md, all text from the language file
-- [ ] T016 [US3] Steps in `Pickle/Steps/OptionsSteps.cs`: open the mod's options window, read the rows, change a switch, write the settings and read them back from the file, close the window
+- [x] T015 [US3] Draw the page in `Source/StopBuggingMeMod.cs` as in contracts/options-page.md, all text from the language file
+- [x] T016 [US3] Steps in `Pickle/Steps/OptionsSteps.cs`: open the mod's options window, read the rows, change a switch, write the settings and read them back from the file, close the window
 - [ ] T017 [US3] `options.feature` passes (its FR-006 and FR-010 scenarios need the monster hunt entry, so they're left for T024), US2.5 of `other-alerts.feature` passes, and the base scenarios of `looks.feature` take their screenshots
 
 ## Phase 5: User Story 5, safe to add and remove (P2)
