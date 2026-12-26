@@ -268,6 +268,33 @@ namespace StopBuggingMe.Steps
             }
         }
 
+        /// <summary>The signal tags of the undiscovered ancient dangers, in the order they were placed.
+        /// Main thread only.</summary>
+        internal static List<string> UndiscoveredTags() =>
+            Triggers.Where(t => !t.Destroyed).Select(t => t.signalTag).ToList();
+
+        /// <summary>After a load the triggers are new objects: takes them from the loaded map, and
+        /// requires each to be there still with its letter action. Main thread only.</summary>
+        internal static void FindAgain(PickleContext ctx, List<string> tags)
+        {
+            List<Thing> things = Find.CurrentMap.listerThings.AllThings;
+            List<RectTrigger> loaded = things.OfType<RectTrigger>().ToList();
+            ctx.Assert(loaded.Count == tags.Count,
+                $"after loading there are {loaded.Count} undiscovered ancient dangers, not {tags.Count}");
+
+            Triggers.Clear();
+            last = null;
+            tripper = null;
+            foreach (string tag in tags)
+            {
+                RectTrigger trigger = loaded.FirstOrDefault(t => t.signalTag == tag);
+                ctx.Assert(trigger != null, $"the ancient danger with signal {tag} is gone after loading");
+                ctx.Assert(things.OfType<SignalAction_Letter>().Any(a => a.signalTag == tag),
+                    $"the message of the ancient danger with signal {tag} is gone after loading");
+                Triggers.Add(trigger);
+            }
+        }
+
         /// <summary>Sends the signal of the next undiscovered trigger, as the trigger does when the
         /// nearest colonist enters it. Works while the game is paused. Main thread only.</summary>
         internal static void Discover(PickleContext ctx)

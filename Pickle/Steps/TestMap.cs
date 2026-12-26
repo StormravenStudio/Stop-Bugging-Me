@@ -72,7 +72,7 @@ namespace StopBuggingMe.Steps
             File.Copy(files.Save, files.LoadCopy, true);
             try
             {
-                await LoadCopy(ctx);
+                await LoadSave(ctx, SaveName);
             }
             finally
             {
@@ -429,13 +429,13 @@ namespace StopBuggingMe.Steps
             ctx.Require(problems.Count == 0, $"{what}: the colony does not match its definition: " + string.Join("; ", problems));
         }
 
-        /// <summary>Loads the copy in the save list and leaves the game paused and quiet.</summary>
-        private static async Task LoadCopy(PickleContext ctx)
+        /// <summary>Loads a save from the save list and leaves the game paused and quiet.</summary>
+        internal static async Task LoadSave(PickleContext ctx, string saveName)
         {
             Game before = await OnMain(() =>
             {
                 Game game = Current.Game;
-                GameDataSaveLoader.LoadGame(SaveName);
+                GameDataSaveLoader.LoadGame(saveName);
                 return game;
             });
 
@@ -445,7 +445,7 @@ namespace StopBuggingMe.Steps
                     || (Current.ProgramState == ProgramState.Playing && Current.Game != null && !ReferenceEquals(Current.Game, before) && Find.CurrentMap != null)),
                 LoadTimeoutSeconds, framesBetween: 10);
             bool loaded = settled && await OnMain(() => Current.ProgramState == ProgramState.Playing && Find.CurrentMap != null);
-            ctx.Require(loaded, "the test colony did not load: " + await OnMain(DescribeGameState));
+            ctx.Require(loaded, $"the save {saveName} did not load: " + await OnMain(DescribeGameState));
 
             await ctx.WaitFrames(10);
             await QuietWhenInControl(ctx);

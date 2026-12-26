@@ -63,7 +63,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 **Independent test**: spec.md, User Story 5.
 
-- [ ] T018 [US5] Steps in `Pickle/Steps/SaveSteps.cs`: save and reload with an undiscovered ancient danger on the map, and check that the save file holds nothing of this mod's beyond the game's own mod list
+- [x] T018 [US5] Steps in `Pickle/Steps/SaveSteps.cs`: save and reload with an undiscovered ancient danger on the map, and check that the save file holds nothing of this mod's beyond the game's own mod list
 - [ ] T019 [US5] `existing-save.feature` passes
 - [ ] T020 [US5] By hand: remove the mod from a save made with it (quickstart.md, By hand 1), and record the result here
 
