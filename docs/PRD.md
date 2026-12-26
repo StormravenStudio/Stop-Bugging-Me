@@ -43,7 +43,8 @@ A colonist comes across an ancient danger. A message comes up with a sound, and 
 
 ### 5.3 The options page
 - A list of alerts, each with a switch for whether it may pause the game.
-- In the first version the list has one entry, ancient dangers, and its pause starts switched off.
+- In the first version the list has two entries, ancient dangers and the Isekai monster hunt, and both start with their pause switched off. The monster hunt is listed only when Isekai Creatures is installed. _(Owner's decision, 2026-12-26; not yet seen or approved by the customer.)_
+- The page has a short explanation, one row per alert with the game's tick or cross, and a closing line saying that alerts not on the list pause as usual. _(Owner's decision, 2026-12-26; not yet seen or approved by the customer.)_
 - Every alert added later starts out pausing as it does now, until you switch it off, unless you asked for that one to stop. So an update never changes how your game behaves by itself.
 
 ### 5.4 Everything else
@@ -56,6 +57,9 @@ A colonist comes across an ancient danger. A message comes up with a sound, and 
 | Alert | Pause at the start |
 |---|---|
 | Ancient danger discovered | Off |
+| Isekai monster hunt: the creature notices you (only with Isekai Creatures) | Off |
+
+_The monster hunt entry is the owner's decision (2026-12-26), not yet seen or approved by the customer. Only the "Engaged" pause goes: the pause when the caravan arrives on the hunt map stays, and so do Isekai Creatures' raid alerts. Isekai Creatures needs Isekai Leveling; this mod requires neither._
 
 ## 7. Compatibility
 
@@ -85,3 +89,4 @@ A colonist comes across an ancient danger. A message comes up with a sound, and 
 - **More alerts in the list,** added one at a time or found automatically (we suggested it, 2026-12-25).
 - 2026-12-25: Request received and clarified with the customer, who asked for it as a quick personal mod for ancient dangers only, not for the Workshop.
 - 2026-12-25: Approved by the customer, with the options page and the wider scope. It starts once the Aetheric Wonders test build is out.
+- 2026-12-26: **Owner's decision, not yet seen or approved by the customer:** build it all now with the owner's defaults. The Isekai monster hunt goes into the first version. Only the pause when the creature notices you ("Engaged") is removed; the pause when the caravan arrives stays, although the customer's request (section 10) named both moments. Both alerts start with their pause off, and the options page follows mockup round 1. The customer still tries the mod before it counts as finished. Where sections 1, 3, 4, 9 and 10 describe only ancient dangers in the first version, this entry is newer.
