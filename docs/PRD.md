@@ -26,7 +26,7 @@ A small personal mod that lets you choose which alerts are allowed to pause the 
 | Item | Decision |
 |---|---|
 | RimWorld version | 1.7 only (studio policy) |
-| Hard dependency | Harmony, if the mod turns out to need it |
+| Hard dependency | Harmony (2026-12-26: checked, the mod needs it) |
 | Soft dependency | None |
 | DLC dependency | None required |
 
