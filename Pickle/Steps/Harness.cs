@@ -67,6 +67,29 @@ namespace StopBuggingMe.Steps
             }
         }
 
+        /// <summary>Every letter in the stack or the message history. Main thread only.</summary>
+        internal static HashSet<Letter> Letters()
+        {
+            var letters = new HashSet<Letter>(Find.LetterStack.LettersListForReading);
+            letters.UnionWith(Find.Archive.ArchivablesListForReading.OfType<Letter>());
+            return letters;
+        }
+
+        /// <summary>Speed, pause state, option and letters on the stack, for failure messages. Main
+        /// thread only.</summary>
+        internal static string DescribePlay()
+        {
+            if (Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null)
+            {
+                return $"no game is being played (program state {Current.ProgramState})";
+            }
+
+            TickManager ticks = Find.TickManager;
+            return $"speed {ticks.CurTimeSpeed}, paused {ticks.Paused}, forced normal speed {ticks.slower.ForcedNormalSpeed}, "
+                + $"tick {ticks.TicksGame}, automatic pause option {Prefs.AutomaticPauseMode}, letters on the stack: "
+                + string.Join(", ", Find.LetterStack.LettersListForReading.Select(l => l.Label.ToString()));
+        }
+
         /// <summary>This mod as it is running, or a failed setup. Main thread only.</summary>
         internal static ModContentPack RequireOwnMod(PickleContext ctx)
         {
