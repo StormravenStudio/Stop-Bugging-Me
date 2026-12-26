@@ -147,7 +147,7 @@ The player adds the mod to a colony that is already running, or takes it out aga
   "Ancient danger" alert. A mod's own, different alert is not on the list and pauses as before.
 - **Another language**: an alert is recognised in every language the game runs in, not by its English words.
 - **An alert can't be recognised**, for example after an update of the game or the other mod: it pauses
-  as normal, and the mod logs that once.
+  as normal. If the mod can tell at start-up, it logs that once.
 - **Automatic pause set to "any letter"**: listed alerts whose switch is off don't pause there either.
 
 ## Requirements *(mandatory)*
@@ -240,3 +240,12 @@ then, and the customer still tries the mod before it counts as finished.
   alert with the game's tick or cross, and a closing line saying that alerts not on the list pause as
   usual. Both alerts start with their pause off. The exact text is in `contracts/options-page.md`.
 - The arrival pause and the page's wording must stay easy to change.
+
+### Session 2026-12-26 (technical points raised while writing the tests, settled by the dev side)
+
+- Q: Is a threat quieted when another mod gives it the title "Ancient danger" but sends it its own way? →
+  A: No, it pauses. Only the game's own map trigger for ancient dangers counts, so that a mistake ends in a
+  pause (research.md, R2).
+- Q: Must the mod log every alert it fails to recognise? → A: Only what it can see at start-up: a missing
+  game method or a missing text. An alert that changed in another way looks like any other alert; it
+  pauses, and nothing is logged.

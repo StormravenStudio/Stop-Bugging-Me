@@ -10,7 +10,8 @@ powershell -ExecutionPolicy Bypass -File E:/RimWorldDev/_studio/scripts/run-test
 
 Needed in the mod list: Harmony, RimLogging, Pickle and this mod. The monster hunt scenarios also need Isekai
 Leveling and Isekai Creatures; they run in their own test setup, with `-SaveDataFolder`, and carry the tag
-`@isekai`. The other scenarios run without those mods.
+`@isekai`. In the base setup Pickle skips those 12. In the Isekai setup run only `-Filter @isekai`, and check
+that 0 were skipped; the one-alert scenarios would fail there.
 
 ## What is checked where
 
@@ -36,4 +37,7 @@ file.
    and the game keeps running. Goes into the customer's playtest.
 3. **Another language.** Switch the game to another language and discover an ancient danger: no pause. The
    dev side does this before the playtest.
-4. **A real ancient danger** on a generated map, in the customer's own game. Goes into the playtest.
+4. **A real ancient danger** on a generated map, in the customer's own game: walk up to it, and later open
+   it. Finding it doesn't pause; what comes out does. Goes into the playtest.
+5. **The options page.** Find and change a switch in under 30 seconds (SC-004), then close the game completely
+   and start it again: the switch is as it was left. Goes into the playtest.

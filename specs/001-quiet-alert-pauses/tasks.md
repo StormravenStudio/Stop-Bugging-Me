@@ -10,7 +10,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 ## Before code: scenarios
 
-- [ ] T001 Write the scenarios from spec.md and quickstart.md in `Pickle/Features/ancient-danger.feature`, `other-alerts.feature`, `options.feature`, `isekai-hunt.feature`, `existing-save.feature`, `loads-cleanly.feature` and `looks.feature`, and list the custom steps needed in `specs/001-quiet-alert-pauses/contracts/test-steps.md` (QA Analyst)
+- [x] T001 Write the scenarios from spec.md and quickstart.md in `Pickle/Features/ancient-danger.feature`, `other-alerts.feature`, `options.feature`, `isekai-hunt.feature`, `existing-save.feature`, `loads-cleanly.feature` and `looks.feature`, and list the custom steps needed in `specs/001-quiet-alert-pauses/contracts/test-steps.md` (QA Analyst)
 
 ## Phase 1: Setup
 
@@ -29,7 +29,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [ ] T007 Create `Source/Alerts/ListedAlert.cs` and `Source/Alerts/AlertList.cs` with the `AncientDanger` entry, as in data-model.md, ListedAlert (`ListedAlert.Id`, `ListedAlert.PausesByDefault`, `ListedAlert.RequiredPackageId`)
 - [ ] T008 Create `Source/StopBuggingMeSettings.cs` with `MayPause` and `SetMayPause`, as in data-model.md, StopBuggingMeSettings (`StopBuggingMeSettings.choices`), and `Source/StopBuggingMeMod.cs` that loads it (no page yet)
 - [ ] T009 Create `Source/Patches/PausePatches.cs` with the three patches in plan.md, and apply them in `Source/Startup.cs`, `Pause()` first. Null-check each target; one log line for a missing one, and the alerts that depend on it then pause
-- [ ] T010 Settle the inlining risk (R1) with the first scenario of `Pickle/Features/ancient-danger.feature` and a raid, and write the result into `specs/001-quiet-alert-pauses/research.md`. If `Pause()` is bypassed, use the transpiler described in R1
+- [ ] T010 Settle the inlining risk (R1): build only the steps listed under "Needed early" in contracts/test-steps.md (in the files T011, T012 and T016 name), then run US1.1 of `Pickle/Features/ancient-danger.feature` and US2.1 of `other-alerts.feature`, and write the result into `specs/001-quiet-alert-pauses/research.md`. If `Pause()` is bypassed, use the transpiler described in R1
 
 **Checkpoint**: push the branch, open the draft PR.
 
@@ -42,7 +42,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [ ] T011 [US1] Steps in `Pickle/Steps/AncientDangerSteps.cs`: place the game's own trigger and letter action, walk a colonist in, compare title, text, type, sound and jump target with the game's own
 - [ ] T012 [P] [US2] Steps in `Pickle/Steps/PauseSteps.cs`: set the speed and the automatic pause option (and put it back), read speed and pause, fire a raid, send another major threat letter, two alerts in the same moment in either order
 - [ ] T013 [US1] `ancient-danger.feature` passes; fix what it finds in `Source/Patches/PausePatches.cs`
-- [ ] T014 [US2] `other-alerts.feature` passes, including a letter titled "Ancient danger" from another source, which must pause
+- [ ] T014 [US2] `other-alerts.feature` passes, including a letter titled "Ancient danger" from another source, which must pause. US2.5 uses the options page, so it's left for T017
 
 **Checkpoint**: usable on its own (MVP).
 
@@ -54,7 +54,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 - [ ] T015 [US3] Draw the page in `Source/StopBuggingMeMod.cs` as in contracts/options-page.md, all text from the language file
 - [ ] T016 [US3] Steps in `Pickle/Steps/OptionsSteps.cs`: open the mod's options window, read the rows, change a switch, write the settings and read them back from the file, close the window
-- [ ] T017 [US3] `options.feature` passes, and the base scenarios of `looks.feature` take their screenshots
+- [ ] T017 [US3] `options.feature` passes (its FR-006 and FR-010 scenarios need the monster hunt entry, so they're left for T024), US2.5 of `other-alerts.feature` passes, and the base scenarios of `looks.feature` take their screenshots
 
 ## Phase 5: User Story 5, safe to add and remove (P2)
 
@@ -74,8 +74,8 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 - [ ] T021 [US4] Build a test setup with Isekai Leveling (3657580708), Isekai Creatures (3757560461) and this mod in `E:/RimWorldDev/_investigations/sbm-isekai/` (environment-engineer). An earlier setup didn't load them from the Steam folder; settle that first
 - [ ] T022 [US4] Add the `IsekaiHuntEngaged` entry to `Source/Alerts/AlertList.cs`, matched by its text (R2) and shown only when its mod is loaded (R4), with the start-up check of its text key in `Source/Startup.cs`
-- [ ] T023 [US4] Steps in `Pickle/Steps/IsekaiSteps.cs`: the "Engaged", "Incoming" and "Raid" letters from the other mod's own text keys, without a reference to its assembly
-- [ ] T024 [US4] `isekai-hunt.feature`, `loads-cleanly.feature` and the Isekai scenario of `looks.feature` pass in that setup; `options.feature` still passes without those mods, with an earlier monster hunt choice kept
+- [ ] T023 [US4] Steps in `Pickle/Steps/IsekaiSteps.cs`: the "Engaged", "Incoming" and "Raid" letters from the other mod's own text keys, without a reference to its assembly. First check in its code which letter type "Incoming" and "Raid" use: US4.3 expects a pause only if that type pauses without this mod
+- [ ] T024 [US4] `isekai-hunt.feature`, `loads-cleanly.feature` and the Isekai scenario of `looks.feature` pass in that setup (`-Filter @isekai`, 0 skipped); all of `options.feature` passes in the base setup, FR-006 and FR-010 included
 
 ## Phase 7: Polish
 
@@ -83,7 +83,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [ ] T026 [P] Record the monster hunt and the owner's defaults in `docs/PRD.md` (sections 5.3, 6 and the log), marked as not yet seen by the customer
 - [ ] T027 Check another language by hand (quickstart.md, By hand 3) and record the result here
 - [ ] T028 Code review and security review, findings fixed
-- [ ] T029 The full test run passes in both setups, and the look check: every state of the options page matches mockup round 1
+- [ ] T029 The full test run passes in the base setup (only the 12 Isekai scenarios skipped), `-Filter @isekai` passes in the Isekai setup with 0 skipped, and the look check: every state of the options page matches mockup round 1
 
 ## Dependencies and order
 
