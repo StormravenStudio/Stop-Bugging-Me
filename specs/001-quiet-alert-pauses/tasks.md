@@ -89,7 +89,8 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
   - 2026-12-26: checked by a Pickle run instead of by hand, with the game set to German: all 8 ancient danger scenarios passed (no pause, message unchanged), and the options page opens. The mod has English text only, so its lines fall back to English
 - [x] T028 Code review and security review, findings fixed
   - Reviews: code approve with minor fixes, security no issues; fixes applied.
-- [ ] T029 The full test run passes in the base setup (only the 12 Isekai scenarios skipped), `-Filter @isekai` passes in the Isekai setup with 0 skipped, and the look check: every state of the options page matches mockup round 1
+- [x] T029 The full test run passes in the base setup (only the 12 Isekai scenarios skipped), `-Filter @isekai` passes in the Isekai setup with 0 skipped, and the look check: every state of the options page matches mockup round 1
+  - 2026-12-26, on the reviewed code: base setup 34 passed, 0 failed, 12 skipped (all Isekai); Isekai setup 12 passed, 0 skipped. Look check: 5 states, all match mockup round 1
 
 ## Dependencies and order
 
