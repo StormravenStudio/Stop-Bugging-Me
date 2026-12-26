@@ -171,9 +171,10 @@ namespace StopBuggingMe.Steps
                 ctx.Assert(letter.Label.Resolve() == title, $"the title is \"{letter.Label.Resolve()}\", not \"{title}\"");
 
                 ctx.Require(letter is ChoiceLetter, "the message has no text: it is a " + letter.GetType().Name);
-                string text = ((ChoiceLetter)letter).Text.Resolve();
+                // Both without the colour tags round the colonist's name.
+                string text = ((ChoiceLetter)letter).Text.Resolve().StripTags();
                 ctx.Require(tripper != null, "no colonist set off an ancient danger in this scenario");
-                string expected = TextKey.Translate(tripper.Named("PAWN")).CapitalizeFirst().Resolve();
+                string expected = TextKey.Translate(tripper.Named("PAWN")).CapitalizeFirst().Resolve().StripTags();
                 ctx.Assert(text == expected, $"the text is \"{text}\", not \"{expected}\"");
 
                 ctx.Assert(letter.def == LetterDefOf.ThreatBig, $"the message is a {letter.def.defName}, not ThreatBig");
