@@ -16,11 +16,11 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 **Goal**: an empty mod that loads, and a test map to work on.
 
-- [ ] T002 Create `Source/StopBuggingMe.csproj` on the model of `E:/RimWorldDev/ColonistNamePlates/Source/ColonistNamePlates.csproj`: net10.0, output to `Assemblies/`, Krafs reference, Harmony compile-time only, copy to the `Mods` folder without `Pickle/Steps`
-- [ ] T003 [P] Create `Source/Startup.cs`: the one entry point, with one Harmony instance and no patches yet
-- [ ] T004 [P] Create `Languages/English/Keyed/StopBuggingMe.xml` with every key in contracts/options-page.md
-- [ ] T005 Create `Pickle/Steps/StopBuggingMe.Steps.csproj` and `Pickle/Steps/Harness.cs` (main-thread helper, log check), on the model of the same files in Colonist Name Plates; `loads-cleanly.feature` passes
-- [ ] T006 Create `Pickle/Steps/TestMap.cs`: build and load a small test save with a few colonists and no incidents (R5), only as much as the scenarios in T001 need
+- [x] T002 Create `Source/StopBuggingMe.csproj` on the model of `E:/RimWorldDev/ColonistNamePlates/Source/ColonistNamePlates.csproj`: net10.0, output to `Assemblies/`, Krafs reference, Harmony compile-time only, copy to the `Mods` folder without `Pickle/Steps`
+- [x] T003 [P] Create `Source/Startup.cs`: the one entry point, with one Harmony instance and no patches yet
+- [x] T004 [P] Create `Languages/English/Keyed/StopBuggingMe.xml` with every key in contracts/options-page.md
+- [x] T005 Create `Pickle/Steps/StopBuggingMe.Steps.csproj` and `Pickle/Steps/Harness.cs` (main-thread helper, log check), on the model of the same files in Colonist Name Plates; `loads-cleanly.feature` passes
+- [x] T006 Create `Pickle/Steps/TestMap.cs`: build and load a small test save with a few colonists and no incidents (R5), only as much as the scenarios in T001 need
 
 ## Phase 2: Foundation, the pause
 
