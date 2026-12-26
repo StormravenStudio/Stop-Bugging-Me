@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SBM_Title>Stop Bugging Me</SBM_Title>
+  <SBM_Question>Which alerts may pause the game?</SBM_Question>
+  <SBM_Explanation>Green tick: the game pauses, as usual. Red cross: the message still comes up, but the game keeps running.</SBM_Explanation>
+  <SBM_AncientDanger>Ancient danger discovered</SBM_AncientDanger>
+  <SBM_IsekaiHuntEngaged>Isekai monster hunt: the creature notices you</SBM_IsekaiHuntEngaged>
+  <SBM_Unlisted>Alerts that aren't on this list pause as usual.</SBM_Unlisted>
+</LanguageData>

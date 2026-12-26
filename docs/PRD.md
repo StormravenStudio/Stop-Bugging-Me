@@ -6,7 +6,7 @@ _Draft, written 2026-12-25, widened the same day. Product level only: what the p
 
 ## 1. Summary
 
-A small personal mod that lets you choose which alerts are allowed to pause the game. The first version covers one: discovering an ancient danger. The message and its sound still come up, so you know it's there, but the game keeps running at the speed you had. More kinds of alerts are added over time, each with its own on/off switch. It's made for your own use and isn't planned for the Workshop.
+A small personal mod that lets you choose which alerts are allowed to pause the game. The first version covers two: discovering an ancient danger and the Isekai monster hunt. The message and its sound still come up, so you know it's there, but the game keeps running at the speed you had. More kinds of alerts are added over time, each with its own on/off switch. It's made for your own use and isn't planned for the Workshop.
 
 ## 2. Goals
 
@@ -16,7 +16,7 @@ A small personal mod that lets you choose which alerts are allowed to pause the 
 
 ## 3. Non-Goals (v1)
 
-- No alerts other than ancient dangers yet. Raids and everything else keep pausing the way they do now.
+- No alerts other than ancient dangers and the Isekai monster hunt yet. Raids and everything else keep pausing the way they do now.
 - No hiding or silencing of messages: only the pause changes.
 - No change to ancient dangers themselves: what's inside, how they open, or what happens when you do.
 - No Workshop release.
@@ -26,7 +26,7 @@ A small personal mod that lets you choose which alerts are allowed to pause the 
 | Item | Decision |
 |---|---|
 | RimWorld version | 1.7 only (studio policy) |
-| Hard dependency | Harmony, if the mod turns out to need it |
+| Hard dependency | Harmony (2026-12-26: checked, the mod needs it) |
 | Soft dependency | None |
 | DLC dependency | None required |
 
@@ -43,7 +43,8 @@ A colonist comes across an ancient danger. A message comes up with a sound, and 
 
 ### 5.3 The options page
 - A list of alerts, each with a switch for whether it may pause the game.
-- In the first version the list has one entry, ancient dangers, and its pause starts switched off.
+- In the first version the list has two entries, ancient dangers and the Isekai monster hunt, and both start with their pause switched off. The monster hunt is listed only when Isekai Creatures is installed. _(Owner's decision, 2026-12-26; not yet seen or approved by the customer.)_
+- The page has a short explanation, one row per alert with the game's tick or cross, and a closing line saying that alerts not on the list pause as usual. _(Owner's decision, 2026-12-26; not yet seen or approved by the customer.)_
 - Every alert added later starts out pausing as it does now, until you switch it off, unless you asked for that one to stop. So an update never changes how your game behaves by itself.
 
 ### 5.4 Everything else
@@ -56,6 +57,9 @@ A colonist comes across an ancient danger. A message comes up with a sound, and 
 | Alert | Pause at the start |
 |---|---|
 | Ancient danger discovered | Off |
+| Isekai monster hunt: the creature notices you (only with Isekai Creatures) | Off |
+
+_The monster hunt entry is the owner's decision (2026-12-26), not yet seen or approved by the customer. Only the "Engaged" pause goes: the pause when the caravan arrives on the hunt map stays, and so do Isekai Creatures' raid alerts. Isekai Creatures needs Isekai Leveling; this mod requires neither._
 
 ## 7. Compatibility
 
@@ -74,14 +78,15 @@ A colonist comes across an ancient danger. A message comes up with a sound, and 
 
 - **What causes the pause?** It may be the game's own automatic pause option or another mod. We check that first. If it's another mod, we report back before building.
 - **How does the list grow?** Either we add alerts one at a time, or the mod finds all the kinds of alerts by itself, those from other mods included, and makes the list from them. We size both before building. If the second is about as quick, it can go into the first version.
-- **The Isekai monster hunt (next on the list):** which of the Isekai mods causes the pause, and can it be switched off from our side? The customer thinks it's Creatures, maybe the Adventure Guild. We check, and we don't change those mods. If it turns out to be easy, it can go into the first version. We decide.
+- **The Isekai monster hunt (now in v1, see the 2026-12-26 entry below):** which of the Isekai mods causes the pause, and can it be switched off from our side? The customer thinks it's Creatures, maybe the Adventure Guild. We check, and we don't change those mods. If it turns out to be easy, it can go into the first version. We decide.
 
 **Assumptions we're running with (flag any you disagree with):**
 - Only the discovery message is changed. Anything that happens when you open the ancient danger still pauses as it does now.
 
 ## 10. Out of Scope / Future Considerations
 
-- **Isekai monster hunts** (customer, 2026-12-25): on a quest to hunt down a monster, the game pauses when the caravan arrives and the creature spots it. No pause there, please. First in line after ancient dangers. Because the customer asked for it, its pause starts switched off.
+- **Isekai monster hunts** (customer, 2026-12-25): on a quest to hunt down a monster, the game pauses when the caravan arrives and the creature spots it. No pause there, please. Now in v1 by the owner's decision of 2026-12-26 (below). Because the customer asked for it, its pause starts switched off.
 - **More alerts in the list,** added one at a time or found automatically (we suggested it, 2026-12-25).
 - 2026-12-25: Request received and clarified with the customer, who asked for it as a quick personal mod for ancient dangers only, not for the Workshop.
 - 2026-12-25: Approved by the customer, with the options page and the wider scope. It starts once the Aetheric Wonders test build is out.
+- 2026-12-26: **Owner's decision, not yet seen or approved by the customer:** build it all now with the owner's defaults. The Isekai monster hunt goes into the first version. Only the pause when the creature notices you ("Engaged") is removed; the pause when the caravan arrives stays, although the customer's request (section 10) named both moments. Both alerts start with their pause off, and the options page follows mockup round 1. The customer still tries the mod before it counts as finished. Where sections 1, 3, 4, 9 and 10 describe only ancient dangers in the first version, this entry is newer.
