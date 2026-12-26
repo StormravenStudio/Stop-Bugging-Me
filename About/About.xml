@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ModMetaData>
+  <packageId>stormravenstudio.stopbuggingme</packageId>
+  <name>Stop Bugging Me</name>
+  <author>Stormraven Studios</author>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>A small personal mod that lets you choose which alerts are allowed to pause the game. The first version covers one: discovering an ancient danger. The message and its sound still come up, so you know it's there, but the game keeps running at the speed you had. More kinds of alerts are added over time, each with its own on/off switch. Requires Harmony.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+</ModMetaData>
