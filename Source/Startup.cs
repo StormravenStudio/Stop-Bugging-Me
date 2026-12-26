@@ -12,6 +12,7 @@ namespace StopBuggingMe
         static Startup()
         {
             PausePatches.Apply(Harmony);
+            AlertList.CheckTextKeys();
         }
     }
 }

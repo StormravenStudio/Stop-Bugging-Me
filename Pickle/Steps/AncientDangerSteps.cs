@@ -53,7 +53,7 @@ namespace StopBuggingMe.Steps
         private static Pawn tripper;
 
         /// <summary>The sounds asked to play on the camera since the last trigger was set off.</summary>
-        private static readonly List<SoundDef> Sounds = new List<SoundDef>();
+        internal static readonly List<SoundDef> Sounds = new List<SoundDef>();
 
         private static bool soundsObserved;
 
@@ -401,7 +401,7 @@ namespace StopBuggingMe.Steps
 
         /// <summary>Notes every sound asked to play on the camera; it changes nothing. Main thread
         /// only.</summary>
-        private static void ObserveSounds(PickleContext ctx)
+        internal static void ObserveSounds(PickleContext ctx)
         {
             if (soundsObserved)
             {
