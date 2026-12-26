@@ -54,7 +54,8 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 - [x] T015 [US3] Draw the page in `Source/StopBuggingMeMod.cs` as in contracts/options-page.md, all text from the language file
 - [x] T016 [US3] Steps in `Pickle/Steps/OptionsSteps.cs`: open the mod's options window, read the rows, change a switch, write the settings and read them back from the file, close the window
-- [ ] T017 [US3] `options.feature` passes (its FR-006 and FR-010 scenarios need the monster hunt entry, so they're left for T024), US2.5 of `other-alerts.feature` passes, and the base scenarios of `looks.feature` take their screenshots
+- [x] T017 [US3] `options.feature` passes (its FR-006 and FR-010 scenarios need the monster hunt entry, so they're left for T024), US2.5 of `other-alerts.feature` passes, and the base scenarios of `looks.feature` take their screenshots
+  - 2026-12-26: options 6/8 (only FR-006 and FR-010 fail, no `IsekaiHuntEngaged` yet), other-alerts 10/10, looks 2 passed and 3 Isekai skipped (both match mockup round 1), loads-cleanly 3 passed and 1 Isekai skipped
 
 ## Phase 5: User Story 5, safe to add and remove (P2)
 
