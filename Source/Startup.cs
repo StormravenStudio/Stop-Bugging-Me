@@ -7,11 +7,9 @@ namespace StopBuggingMe
     [StaticConstructorOnStartup]
     internal static class Startup
     {
-        internal static readonly Harmony Harmony = new Harmony("stormravenstudio.stopbuggingme");
-
         static Startup()
         {
-            PausePatches.Apply(Harmony);
+            PausePatches.Apply(new Harmony("stormravenstudio.stopbuggingme"));
             AlertList.CheckTextKeys();
         }
     }

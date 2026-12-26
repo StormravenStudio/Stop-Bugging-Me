@@ -2,10 +2,12 @@
 
 ## Build and run
 
+From the repo root:
+
 ```powershell
-dotnet build E:/RimWorldDev/StopBuggingMe/Source
-dotnet build E:/RimWorldDev/StopBuggingMe/Pickle/Steps
-powershell -ExecutionPolicy Bypass -File E:/RimWorldDev/_studio/scripts/run-tests.ps1 -Mod StopBuggingMe
+dotnet build Source
+dotnet build Pickle/Steps
+powershell -ExecutionPolicy Bypass -File ../_studio/scripts/run-tests.ps1 -Mod StopBuggingMe
 ```
 
 Needed in the mod list: Harmony, RimLogging, Pickle and this mod. The monster hunt scenarios also need Isekai
@@ -28,6 +30,9 @@ that 0 were skipped; the one-alert scenarios would fail there.
 
 US3.4 (a switch survives a restart) is checked by writing the settings and reading them back from the
 file.
+
+Accepted gap: no test covers the FR-012 fallback (with a text key or a patch target missing, the alert
+pauses and one line is logged).
 
 ## By hand
 

@@ -58,7 +58,7 @@ namespace StopBuggingMe
         private static void Row(Rect inRect, ref float y, ListedAlert alert)
         {
             string name = alert.NameKey.Translate();
-            Rect row = new Rect(inRect.x, y, inRect.width, Mathf.Max(MinRowHeight, Text.CalcHeight(name, inRect.width)));
+            Rect row = new Rect(inRect.x, y, inRect.width, Mathf.Max(MinRowHeight, Text.CalcHeight(name, inRect.width - Widgets.CheckboxSize)));
             bool before = Settings.MayPause(alert);
             bool mayPause = before;
 

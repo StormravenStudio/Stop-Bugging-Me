@@ -122,7 +122,7 @@ and check that the game keeps running; without that mod, check that nothing is d
 
 The player adds the mod to a colony that is already running, or takes it out again.
 
-**Why this priority**: The customer will add it to her current game.
+**Why this priority**: The customer will add it to a game already in progress.
 
 **Independent Test**: Load an existing save with the mod added, save, remove the mod and load again.
 

@@ -6,7 +6,7 @@ _Draft, written 2026-12-25, widened the same day. Product level only: what the p
 
 ## 1. Summary
 
-A small personal mod that lets you choose which alerts are allowed to pause the game. The first version covers one: discovering an ancient danger. The message and its sound still come up, so you know it's there, but the game keeps running at the speed you had. More kinds of alerts are added over time, each with its own on/off switch. It's made for your own use and isn't planned for the Workshop.
+A small personal mod that lets you choose which alerts are allowed to pause the game. The first version covers two: discovering an ancient danger and the Isekai monster hunt. The message and its sound still come up, so you know it's there, but the game keeps running at the speed you had. More kinds of alerts are added over time, each with its own on/off switch. It's made for your own use and isn't planned for the Workshop.
 
 ## 2. Goals
 
@@ -16,7 +16,7 @@ A small personal mod that lets you choose which alerts are allowed to pause the 
 
 ## 3. Non-Goals (v1)
 
-- No alerts other than ancient dangers yet. Raids and everything else keep pausing the way they do now.
+- No alerts other than ancient dangers and the Isekai monster hunt yet. Raids and everything else keep pausing the way they do now.
 - No hiding or silencing of messages: only the pause changes.
 - No change to ancient dangers themselves: what's inside, how they open, or what happens when you do.
 - No Workshop release.

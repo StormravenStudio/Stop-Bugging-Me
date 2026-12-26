@@ -16,7 +16,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 **Goal**: an empty mod that loads, and a test map to work on.
 
-- [x] T002 Create `Source/StopBuggingMe.csproj` on the model of `E:/RimWorldDev/ColonistNamePlates/Source/ColonistNamePlates.csproj`: net10.0, output to `Assemblies/`, Krafs reference, Harmony compile-time only, copy to the `Mods` folder without `Pickle/Steps`
+- [x] T002 Create `Source/StopBuggingMe.csproj` on the model of `../ColonistNamePlates/Source/ColonistNamePlates.csproj`: net10.0, output to `Assemblies/`, Krafs reference, Harmony compile-time only, copy to the `Mods` folder without `Pickle/Steps`
 - [x] T003 [P] Create `Source/Startup.cs`: the one entry point, with one Harmony instance and no patches yet
 - [x] T004 [P] Create `Languages/English/Keyed/StopBuggingMe.xml` with every key in contracts/options-page.md
 - [x] T005 Create `Pickle/Steps/StopBuggingMe.Steps.csproj` and `Pickle/Steps/Harness.cs` (main-thread helper, log check), on the model of the same files in Colonist Name Plates; `loads-cleanly.feature` passes
@@ -74,7 +74,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 **Independent test**: spec.md, User Story 4.
 
-- [x] T021 [US4] Build a test setup with Isekai Leveling (3657580708), Isekai Creatures (3757560461) and this mod in `E:/RimWorldDev/_investigations/sbm-isekai/` (environment-engineer). An earlier setup didn't load them from the Steam folder; settle that first
+- [x] T021 [US4] Build a test setup with Isekai Leveling (3657580708), Isekai Creatures (3757560461) and this mod in `../_investigations/sbm-isekai/` (environment-engineer). An earlier setup didn't load them from the Steam folder; settle that first
   - 2026-12-26: built. A leftover link to an older download of Isekai Leveling had duplicated it; with that removed both load from the Steam folder
 - [x] T022 [US4] Add the `IsekaiHuntEngaged` entry to `Source/Alerts/AlertList.cs`, matched by its text (R2) and shown only when its mod is loaded (R4), with the start-up check of its text key in `Source/Startup.cs`
 - [x] T023 [US4] Steps in `Pickle/Steps/IsekaiSteps.cs`: the "Engaged", "Incoming" and "Raid" letters from the other mod's own text keys, without a reference to its assembly. First check in its code which letter type "Incoming" and "Raid" use: US4.3 expects a pause only if that type pauses without this mod
@@ -87,7 +87,8 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [x] T026 [P] Record the monster hunt and the owner's defaults in `docs/PRD.md` (sections 5.3, 6 and the log), marked as not yet seen by the customer
 - [x] T027 Check another language by hand (quickstart.md, By hand 3) and record the result here
   - 2026-12-26: checked by a Pickle run instead of by hand, with the game set to German: all 8 ancient danger scenarios passed (no pause, message unchanged), and the options page opens. The mod has English text only, so its lines fall back to English
-- [ ] T028 Code review and security review, findings fixed
+- [x] T028 Code review and security review, findings fixed
+  - Reviews: code approve with minor fixes, security no issues; fixes applied.
 - [ ] T029 The full test run passes in the base setup (only the 12 Isekai scenarios skipped), `-Filter @isekai` passes in the Isekai setup with 0 skipped, and the look check: every state of the options page matches mockup round 1
 
 ## Dependencies and order
