@@ -49,6 +49,9 @@ namespace StopBuggingMe.Steps
         /// <summary>The trigger set off last.</summary>
         private static RectTrigger last;
 
+        /// <summary>The colonist who set it off; the game's text names them.</summary>
+        private static Pawn tripper;
+
         /// <summary>The sounds asked to play on the camera since the last trigger was set off.</summary>
         private static readonly List<SoundDef> Sounds = new List<SoundDef>();
 
@@ -63,6 +66,7 @@ namespace StopBuggingMe.Steps
                 Triggers.Clear();
                 Sounds.Clear();
                 last = null;
+                tripper = null;
                 before = new HashSet<Letter>();
             });
         }
@@ -168,7 +172,8 @@ namespace StopBuggingMe.Steps
 
                 ctx.Require(letter is ChoiceLetter, "the message has no text: it is a " + letter.GetType().Name);
                 string text = ((ChoiceLetter)letter).Text.Resolve();
-                string expected = TextKey.Translate().CapitalizeFirst().Resolve();
+                ctx.Require(tripper != null, "no colonist set off an ancient danger in this scenario");
+                string expected = TextKey.Translate(tripper.Named("PAWN")).CapitalizeFirst().Resolve();
                 ctx.Assert(text == expected, $"the text is \"{text}\", not \"{expected}\"");
 
                 ctx.Assert(letter.def == LetterDefOf.ThreatBig, $"the message is a {letter.def.defName}, not ThreatBig");
@@ -271,6 +276,7 @@ namespace StopBuggingMe.Steps
             before = Letters();
             Sounds.Clear();
             last = trigger;
+            tripper = pawn;
             Find.SignalManager.SendSignal(new Signal(trigger.signalTag, pawn.Named("SUBJECT")));
             // The real trigger destroys itself once it has sent its signal.
             trigger.Destroy(DestroyMode.Vanish);
@@ -285,7 +291,7 @@ namespace StopBuggingMe.Steps
                 before = Letters();
                 Sounds.Clear();
                 last = trigger;
-                Send(ctx, trigger);
+                tripper = Send(ctx, trigger);
             });
 
             bool arrived = await PollUntil(ctx, () => NewMessages().Any(), WalkTimeoutSeconds);
@@ -356,12 +362,13 @@ namespace StopBuggingMe.Steps
         }
 
         /// <summary>Orders the nearest colonist into the middle of the trigger. Main thread only.</summary>
-        private static void Send(PickleContext ctx, RectTrigger trigger)
+        private static Pawn Send(PickleContext ctx, RectTrigger trigger)
         {
             IntVec3 cell = trigger.Position;
             Pawn pawn = NearestColonist(ctx, cell);
             Job job = JobMaker.MakeJob(JobDefOf.Goto, cell);
             ctx.Require(pawn.jobs.TryTakeOrderedJob(job, JobTag.DraftedOrder), $"{pawn.LabelShort} did not take the order to walk");
+            return pawn;
         }
 
         /// <summary>Notes every sound asked to play on the camera; it changes nothing. Main thread

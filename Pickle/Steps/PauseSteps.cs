@@ -24,12 +24,9 @@ namespace StopBuggingMe.Steps
         private static HashSet<Letter> beforeRaid;
         private static Faction raider;
 
-        /// <summary>Label keys of the game's own for a map trigger that is not an ancient danger; the
-        /// first one the game has is used.</summary>
-        private static readonly string[] OtherLabelKeys =
-        {
-            "LetterLabelPredatorHuntingColonist", "LetterLabelAreaRevealed", "LetterLabelTraderCaravanArrival",
-        };
+        /// <summary>A label key of the game's own, without placeholders, for a map trigger that is not
+        /// an ancient danger.</summary>
+        private const string OtherLabelKey = "LetterLabelAreaRevealed";
 
         /// <summary>The letters there were before the unlisted threat or good news, and its title.</summary>
         private static HashSet<Letter> beforeOther;
@@ -129,20 +126,19 @@ namespace StopBuggingMe.Steps
         {
             return OnMain(() =>
             {
-                string labelKey = OtherLabelKeys.FirstOrDefault(k => k.CanTranslate());
-                ctx.Require(labelKey != null, "the game has none of these text keys: " + string.Join(", ", OtherLabelKeys));
+                ctx.Require(OtherLabelKey.CanTranslate(), $"the game has no text key {OtherLabelKey}");
 
                 Map map = Find.CurrentMap;
                 var action = (SignalAction_Letter)ThingMaker.MakeThing(ThingDefOf.SignalAction_Letter);
                 action.signalTag = $"stopBuggingMeTest-{Find.UniqueIDsManager.GetNextSignalTagID()}";
                 action.letterDef = LetterDefOf.ThreatBig;
-                action.letterLabelKey = labelKey;
+                action.letterLabelKey = OtherLabelKey;
                 action.letterMessageKey = "AncientShrineWarning";
                 GenSpawn.Spawn(action, map.Center, map);
                 ctx.Require(action.Spawned, "the letter action could not be placed");
 
                 beforeOther = Letters();
-                otherTitle = labelKey.Translate().CapitalizeFirst().ToString();
+                otherTitle = OtherLabelKey.Translate().CapitalizeFirst().ToString();
                 Pawn pawn = map.mapPawns.FreeColonistsSpawned.First();
                 Find.SignalManager.SendSignal(new Signal(action.signalTag, pawn.Named("SUBJECT")));
             });
