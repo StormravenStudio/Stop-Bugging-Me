@@ -5,5 +5,6 @@
   <SBM_Explanation>Green tick: the game pauses, as usual. Red cross: the message still comes up, but the game keeps running.</SBM_Explanation>
   <SBM_AncientDanger>Ancient danger discovered</SBM_AncientDanger>
   <SBM_IsekaiHuntEngaged>Isekai monster hunt: the creature notices you</SBM_IsekaiHuntEngaged>
+  <SBM_CasinoWarning>Night Horrors: "Una sombra se acerca" warning</SBM_CasinoWarning>
   <SBM_Unlisted>Alerts that aren't on this list pause as usual.</SBM_Unlisted>
 </LanguageData>

@@ -22,6 +22,7 @@ Feature: Stop Bugging Me loads cleanly
     And the text key "SBM_Explanation" exists
     And the text key "SBM_AncientDanger" exists
     And the text key "SBM_IsekaiHuntEngaged" exists
+    And the text key "SBM_CasinoWarning" exists
     And the text key "SBM_Unlisted" exists
 
   @smoke @no-fixture
@@ -32,6 +33,12 @@ Feature: Stop Bugging Me loads cleanly
   # The other authors' mods may log things of their own, so only ours count here.
   @smoke @no-fixture @isekai @requires:Poupun.IsekaiCreaturesAddon
   Scenario: SC-006 - with Isekai Creatures, no errors or warnings from this mod at start-up
+    Then mod "stormravenstudio.stopbuggingme" is loaded
+    And no errors involving Stop Bugging Me were logged while the game started
+    And no warnings involving Stop Bugging Me were logged while the game started
+
+  @smoke @no-fixture @casino @requires:walter.nighthorror
+  Scenario: SC-006 - with Casino Waves, no errors or warnings from this mod at start-up
     Then mod "stormravenstudio.stopbuggingme" is loaded
     And no errors involving Stop Bugging Me were logged while the game started
     And no warnings involving Stop Bugging Me were logged while the game started

@@ -92,6 +92,14 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [x] T029 The full test run passes in the base setup (only the 12 Isekai scenarios skipped), `-Filter @isekai` passes in the Isekai setup with 0 skipped, and the look check: every state of the options page matches mockup round 1
   - 2026-12-26, on the reviewed code: base setup 34 passed, 0 failed, 12 skipped (all Isekai); Isekai setup 12 passed, 0 skipped. Look check: 5 states, all match mockup round 1
 
+## Phase 8: Casino Waves warning (US6, change request C1)
+
+- [ ] T030 [US6] `casino-warning.feature` (tag `@casino`) and `@looks` scenarios for the row (qa-analyst)
+- [x] T031 [US6] Entry `CasinoWarning` in `Source/Alerts/AlertList.cs`, recognised by patching `NightHorror.MapComponent_NightHorror.SendArrivalLetter` (no reference to its assembly), text key, start-up log line if the method is missing, README, About and PRD
+- [x] T032 [US6] Custom steps in `Pickle/Steps/CasinoSteps.cs`
+- [ ] T033 [US6] Code and security review
+- [ ] T034 [US6] Tests in the base and Casino setups, look check, playtest upload
+
 ## Dependencies and order
 
 - T001 comes before all code. Phases 1 and 2 come before every story.

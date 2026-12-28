@@ -147,6 +147,21 @@ otherwise), passes the quest title as the `TITLE` argument, gives the letter a p
 | `the other mod's incoming raid message has arrived` | New letter with that title and text |
 | `the other mod's raid message has arrived` | New letter with that title and text |
 
+## CasinoSteps.cs, and one more step in OptionsSteps.cs
+
+No reference to the other mod's assembly; its type and method are found by reflection (setup fails if
+either is missing).
+
+| Step | Does or checks |
+|---|---|
+| `Casino Waves sends its arrival warning` | In one `OnMain` call: notes the letters there are, clears the observed sounds, then invokes the private, argument-less `SendArrivalLetter()` of `NightHorror.MapComponent_NightHorror` on the current map's component |
+| `the Casino Waves warning has arrived as the other mod wrote it, with its sound` | Exactly one letter titled `Una sombra se acerca` that wasn't there before the trigger; def `ThreatBig`, text not empty; `ThreatBig.arriveSound` asked to play once. Letters from before the trigger are ignored |
+| `the options page lists {string} below {string}` | (OptionsSteps.cs) The first row was drawn lower than the second |
+
+The other mod also sends the warning on the first tick of a map its component hasn't seen
+(`startDayAbs == -1`). The test colony is ticked while it is built, so that should be over before it
+is saved; no step may rely on it.
+
 ## Pickle's own steps relied on
 
 - `mod {string} is loaded`, `mod {string} is not loaded`
@@ -161,8 +176,12 @@ otherwise), passes the quest title as the `TITLE` argument, gives the letter a p
 - `@requires:Poupun.IsekaiCreaturesAddon` is Pickle's own tag. It matches a loaded mod by name or package
   ID; when none matches, the scenario is reported **skipped**, not failed. `@isekai` is our label, used to
   filter.
-- Normal run (`run-tests.ps1 -Mod StopBuggingMe`): the Isekai scenarios show as skipped. That is expected:
-  8 in `isekai-hunt.feature`, 1 in `loads-cleanly.feature`, 3 in `looks.feature`, so 12.
+- `@requires:walter.nighthorror` and `@casino` work the same way for Night Horrors: Casino Waves.
+- Normal run (`run-tests.ps1 -Mod StopBuggingMe`): the Isekai and Casino scenarios show as skipped. That is
+  expected: Isekai 8 in `isekai-hunt.feature`, 1 in `loads-cleanly.feature`, 3 in `looks.feature`; Casino 5 in
+  `casino-warning.feature`, 1 in `loads-cleanly.feature`, 2 in `looks.feature`; so 20.
+- Casino run (`-SaveDataFolder <setup> -Filter @casino`, Casino Waves without Isekai Creatures): those 8
+  run, and **skipped must be 0**.
 - Isekai run (`-SaveDataFolder <setup> -Filter @isekai`): the same 12 run, and **skipped must be 0**.
   Don't run the whole suite there: the one-alert scenarios in `options.feature` and `looks.feature`
   expect Isekai Creatures to be absent, and would fail.

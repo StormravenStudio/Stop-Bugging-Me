@@ -121,6 +121,13 @@ namespace StopBuggingMe.Steps
             });
         }
 
+        /// <summary>For casino-warning.feature: the other mod's title, but not sent by its method.</summary>
+        [When("a major threat message with the warning's title arrives from elsewhere")]
+        public Task WarningTitle(PickleContext ctx)
+        {
+            return OnMain(() => SendLetter(CasinoSteps.Title, "A different message with the same title.", LetterDefOf.ThreatBig));
+        }
+
         [When("a map trigger of the game's own sends a different major threat")]
         public Task OtherTrigger(PickleContext ctx)
         {
