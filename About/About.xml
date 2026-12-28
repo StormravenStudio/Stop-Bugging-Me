@@ -3,6 +3,7 @@
   <packageId>stormravenstudio.stopbuggingme</packageId>
   <name>Stop Bugging Me</name>
   <author>Stormraven Studios</author>
+  <modVersion>1.0.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
