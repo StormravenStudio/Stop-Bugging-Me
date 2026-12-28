@@ -97,8 +97,10 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [x] T030 [US6] `casino-warning.feature` (tag `@casino`) and `@looks` scenarios for the row (qa-analyst)
 - [x] T031 [US6] Entry `CasinoWarning` in `Source/Alerts/AlertList.cs`, recognised by patching `NightHorror.MapComponent_NightHorror.SendArrivalLetter` (no reference to its assembly), text key, start-up log line if the method is missing, README, About and PRD
 - [x] T032 [US6] Custom steps in `Pickle/Steps/CasinoSteps.cs`
-- [ ] T033 [US6] Code and security review
+- [x] T033 [US6] Code and security review
+  - 2026-12-28: code approve with minor fixes (applied), security no issues.
 - [ ] T034 [US6] Tests in the base and Casino setups, look check, playtest upload
+  - 2026-12-28: the game's screen was blank, so only scenarios that draw nothing could pass. Base 26 passed, 8 failed, 21 skipped; Isekai 8 passed, 4 failed; Casino 6 passed, 3 failed. All 15 failures are the options page not being drawn. Rerun all three with the screen back.
 
 ## Dependencies and order
 
