@@ -31,7 +31,7 @@ namespace StopBuggingMe
                 "SignalAction_Letter.DoAction", nameof(DoActionPrefix), nameof(SourceFinalizer));
 
             // Another mod's method, found by name: only looked for when that mod is loaded.
-            if (AlertList.ById("CasinoWarning").Available)
+            if (AlertList.ById(AlertList.CasinoWarningId).Available)
             {
                 Type type = AccessTools.TypeByName(AlertList.CasinoWarningType);
                 Patch(harmony, type == null ? null : AccessTools.Method(type, AlertList.CasinoWarningMethod, Type.EmptyTypes),

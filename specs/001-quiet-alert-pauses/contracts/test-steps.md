@@ -163,6 +163,17 @@ The other mod also sends the warning on the first tick of a map its component ha
 (`startDayAbs == -1`). The test colony is ticked while it is built, so that should be over before it
 is saved; no step may rely on it.
 
+**Casino Waves' own load errors** (`CasinoLoadErrors.cs`, not a step). That mod logs an error from its
+`ExposeData` on every load of a save, which would fail every scenario that loads the colony. Before any save is
+loaded the steps put a prefix on `Verse.Log.Error` that, only when `walter.nighthorror` is active, drops
+exactly these three messages and logs a plain message saying it was ignored as the other mod's:
+
+- `Cannot fill dictionary because there are no values. label=corpseRemovalTick`
+- `Cannot fill dictionary because there are no values. label=monsterCorpseRemovalTick`
+- `Cannot fill dictionary because there are no keys. label=currentBosses`
+
+Every other error, this mod's included, still fails the scenario. The shipped mod has no such patch.
+
 ## Pickle's own steps relied on
 
 - `mod {string} is loaded`, `mod {string} is not loaded`
@@ -179,9 +190,9 @@ is saved; no step may rely on it.
   filter.
 - `@requires:walter.nighthorror` and `@casino` work the same way for Night Horrors: Casino Waves.
 - Normal run (`run-tests.ps1 -Mod StopBuggingMe`): the Isekai and Casino scenarios show as skipped. That is
-  expected: Isekai 8 in `isekai-hunt.feature`, 1 in `loads-cleanly.feature`, 3 in `looks.feature`; Casino 5 in
-  `casino-warning.feature`, 1 in `loads-cleanly.feature`, 2 in `looks.feature`; so 20.
-- Casino run (`-SaveDataFolder <setup> -Filter @casino`, Casino Waves without Isekai Creatures): those 8
+  expected: Isekai 8 in `isekai-hunt.feature`, 1 in `loads-cleanly.feature`, 3 in `looks.feature`; Casino 6 in
+  `casino-warning.feature`, 1 in `loads-cleanly.feature`, 2 in `looks.feature`; so 21.
+- Casino run (`-SaveDataFolder <setup> -Filter @casino`, Casino Waves without Isekai Creatures): those 9
   run, and **skipped must be 0**.
 - Isekai run (`-SaveDataFolder <setup> -Filter @isekai`): the 12 Isekai scenarios counted above run, and
   **skipped must be 0**.

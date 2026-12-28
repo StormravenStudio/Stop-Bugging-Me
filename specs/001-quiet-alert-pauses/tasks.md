@@ -94,7 +94,7 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 
 ## Phase 8: Casino Waves warning (US6, change request C1)
 
-- [ ] T030 [US6] `casino-warning.feature` (tag `@casino`) and `@looks` scenarios for the row (qa-analyst)
+- [x] T030 [US6] `casino-warning.feature` (tag `@casino`) and `@looks` scenarios for the row (qa-analyst)
 - [x] T031 [US6] Entry `CasinoWarning` in `Source/Alerts/AlertList.cs`, recognised by patching `NightHorror.MapComponent_NightHorror.SendArrivalLetter` (no reference to its assembly), text key, start-up log line if the method is missing, README, About and PRD
 - [x] T032 [US6] Custom steps in `Pickle/Steps/CasinoSteps.cs`
 - [ ] T033 [US6] Code and security review

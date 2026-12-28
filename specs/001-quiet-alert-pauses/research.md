@@ -108,6 +108,19 @@ with the same change made. The title can't be used: it contains the quest's titl
 text key exists in the active language or in English (the key only when its mod is loaded). If not, log one
 line and let that alert pause.
 
+**Casino Waves warning (US6): by its source.** **Decision:** a prefix and finalizer on
+`NightHorror.MapComponent_NightHorror.SendArrivalLetter`, found by name and only when `walter.nighthorror`
+is loaded. A letter received while it runs is the warning; no reference to that mod's assembly.
+
+- Inspected 2026-12-28: Night Horror - Casino Waves, Workshop 3797786332. Its `About.xml` gives no mod
+  version and lists 1.5, 1.6 and 1.7. Read from the source files shipped with the mod, not checked against
+  its DLL.
+- The method is private, takes no arguments, is called when a map's component first starts counting days,
+  and sends one `ThreatBig` letter with a fixed title and text written directly in the code.
+- There is no translation key, and the title or text alone could be copied by another alert or change in an
+  update, so the source is the safer mark.
+- If the method is renamed or gone, FR-012 applies: one line is logged and the warning pauses.
+
 ## R3. Settings
 
 The standard `Mod` and `ModSettings`. Only choices the player has made are stored, by the alert's id. An

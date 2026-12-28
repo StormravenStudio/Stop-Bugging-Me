@@ -13,6 +13,7 @@ namespace StopBuggingMe
         private const string HuntEngagedTextKey = "IsekaiCreatures.Quest.EngagedLetterText";
 
         private const string CasinoWavesPackageId = "walter.nighthorror";
+        internal const string CasinoWarningId = "CasinoWarning";
 
         /// <summary>The other mod's method that sends its arrival warning.</summary>
         internal const string CasinoWarningType = "NightHorror.MapComponent_NightHorror";
@@ -29,7 +30,7 @@ namespace StopBuggingMe
                 requiredPackageId: IsekaiCreaturesPackageId,
                 (letter, source) => HasText(letter, HuntEngagedTextKey), textKey: HuntEngagedTextKey),
             // Recognised by its source: the mod that sends it has fixed text and no key.
-            new ListedAlert("CasinoWarning", "SBM_CasinoWarning", pausesByDefault: false,
+            new ListedAlert(CasinoWarningId,"SBM_CasinoWarning", pausesByDefault: false,
                 requiredPackageId: CasinoWavesPackageId,
                 (letter, source) => source == CasinoWarningSource),
         };

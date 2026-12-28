@@ -13,7 +13,7 @@ powershell -ExecutionPolicy Bypass -File ../_studio/scripts/run-tests.ps1 -Mod S
 Needed in the mod list: Harmony, RimLogging, Pickle and this mod. The monster hunt scenarios also need Isekai
 Leveling and Isekai Creatures; they run in their own test setup, with `-SaveDataFolder`, and carry the tag
 `@isekai`. The Casino Waves scenarios need Night Horror - Casino Waves, and carry the tag `@casino`. In the base
-setup Pickle skips 20 scenarios (12 Isekai, 8 Casino). In the Isekai setup run only `-Filter @isekai`, and check
+setup Pickle skips 21 scenarios (12 Isekai, 9 Casino). In the Isekai setup run only `-Filter @isekai`, and check
 that 0 were skipped; the one-alert scenarios would fail there. The Casino run uses the setup in
 `../_investigations/sbm-casino`, and must also skip 0:
 
