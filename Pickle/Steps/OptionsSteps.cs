@@ -162,7 +162,7 @@ namespace StopBuggingMe.Steps
                 $"\"{lowerKey}\" is not below \"{upperKey}\""));
         }
 
-        [Then("the options page shows the question {string},the explanation {string} and the closing line {string} around the rows")]
+        [Then("the options page shows the question {string}, the explanation {string} and the closing line {string} around the rows")]
         public Task TextsAroundRows(PickleContext ctx, string questionKey, string explanationKey, string closingKey)
         {
             return OnMain(() =>

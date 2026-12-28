@@ -96,7 +96,8 @@ label key, text key and letter def as `SymbolResolver_AncientTemple` gives them 
 | `a major threat message titled like an ancient danger arrives from another source` | `ReceiveLetter` with label `"LetterLabelAncientShrineWarning".Translate()`, other text, `ThreatBig`, not through a `SignalAction_Letter` |
 | `a map trigger of the game's own sends a different major threat` | A `SignalAction_Letter` with another existing label key and `ThreatBig`, set off by its signal |
 | `a major threat message with an engaged title and different text arrives` | `ReceiveLetter` with the other mod's `EngagedLetterLabel`, our own text, `ThreatBig` |
-| `the unlisted threat message has arrived` | The letter sent by one of the four steps above is new in the stack |
+| `a major threat message with the warning's title arrives from elsewhere` | `ReceiveLetter` with label `Una sombra se acerca`, our own text, `ThreatBig`, not through the Casino Waves method |
+| `the unlisted threat message has arrived` | The letter sent by one of the five steps above is new in the stack |
 | `a good news message arrives` | `ReceiveLetter`, `PositiveEvent` |
 | `the good news message has arrived` | It is in the stack |
 | `the game makes its pause for a newly made hostile map` | Calls the game's `Find.TickManager.Notify_GeneratedPotentiallyHostileMap()` |
@@ -182,7 +183,8 @@ is saved; no step may rely on it.
   `casino-warning.feature`, 1 in `loads-cleanly.feature`, 2 in `looks.feature`; so 20.
 - Casino run (`-SaveDataFolder <setup> -Filter @casino`, Casino Waves without Isekai Creatures): those 8
   run, and **skipped must be 0**.
-- Isekai run (`-SaveDataFolder <setup> -Filter @isekai`): the same 12 run, and **skipped must be 0**.
+- Isekai run (`-SaveDataFolder <setup> -Filter @isekai`): the 12 Isekai scenarios counted above run, and
+  **skipped must be 0**.
   Don't run the whole suite there: the one-alert scenarios in `options.feature` and `looks.feature`
   expect Isekai Creatures to be absent, and would fail.
 - No scenario is `@wip`. A step that isn't written yet fails its scenario, so filter by feature file while

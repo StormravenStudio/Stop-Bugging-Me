@@ -18,6 +18,7 @@ One entry of the list in `AlertList`. Fixed in code.
 |---|---|---|---|
 | `AncientDanger` | off | - | the source's label key, `LetterLabelAncientShrineWarning` |
 | `IsekaiHuntEngaged` | off | `Poupun.IsekaiCreaturesAddon` | the text, `IsekaiCreatures.Quest.EngagedLetterText` |
+| `CasinoWarning` | off | `walter.nighthorror` | the source, `NightHorror.MapComponent_NightHorror.SendArrivalLetter` |
 
 **Rules**
 - An alert whose mod isn't loaded is not shown and never matches (FR-010).
