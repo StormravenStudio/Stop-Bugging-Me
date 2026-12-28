@@ -10,7 +10,7 @@ The first version covers three alerts:
 
 All start with their pause switched off. You can switch any of them back on in the mod's options. Every alert that isn't on the list pauses as usual. More kinds of alerts are added over time, each with its own on/off switch.
 
-Built and in testing, not yet released. The full product requirements are in [docs/PRD.md](docs/PRD.md).
+Version 1.0.0 is finished. The full product requirements are in [docs/PRD.md](docs/PRD.md).
 
 It's made for personal use and isn't planned for the Steam Workshop.
 
