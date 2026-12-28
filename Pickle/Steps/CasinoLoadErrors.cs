@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using Verse;
 using static StopBuggingMe.Steps.Harness;
@@ -22,20 +24,50 @@ namespace StopBuggingMe.Steps
             "Cannot fill dictionary because there are no keys. label=currentBosses",
         };
 
-        private static bool installed;
+        /// <summary>RimLogging takes over Log.Error with a prefix of its own, which logs the error itself.
+        /// Ours must run before it; this is where it hands the text on, in case it runs anyway.</summary>
+        private const string RimLoggingHooks = "RimWorks.RimLogging.Hijack.LogHooks";
+
+        private static bool done;
 
         /// <summary>Call before a save is loaded. Main thread only.</summary>
         internal static void Install()
         {
-            if (installed || ModLister.GetActiveModWithIdentifier(CasinoWavesPackageId, ignorePostfix: true) == null)
+            if (done)
             {
                 return;
             }
 
-            new Harmony("stopbuggingme.pickle-steps.casino-load-errors").Patch(
-                AccessTools.Method(typeof(Log), nameof(Log.Error), new[] { typeof(string) }),
-                prefix: new HarmonyMethod(typeof(CasinoLoadErrors), nameof(SkipKnownError)));
-            installed = true;
+            done = true;
+            if (ModLister.GetActiveModWithIdentifier(CasinoWavesPackageId, ignorePostfix: true) == null)
+            {
+                Log.Message($"{LogPrefix}{CasinoWavesPackageId} is not active, so no error is ignored");
+                return;
+            }
+
+            try
+            {
+                var harmony = new Harmony("stopbuggingme.pickle-steps.casino-load-errors");
+                var prefix = new HarmonyMethod(typeof(CasinoLoadErrors), nameof(SkipKnownError)) { priority = int.MaxValue };
+                MethodInfo error = AccessTools.Method(typeof(Log), nameof(Log.Error), new[] { typeof(string) });
+                harmony.Patch(error, prefix: prefix);
+
+                Type hooks = AccessTools.TypeByName(RimLoggingHooks);
+                MethodInfo onError = hooks == null ? null : AccessTools.Method(hooks, "OnError", new[] { typeof(string) });
+                if (onError != null)
+                {
+                    harmony.Patch(onError, prefix: prefix);
+                }
+
+                Log.Message($"{LogPrefix}ignoring {CasinoWavesPackageId}'s own load errors: patched Log.Error"
+                    + (onError != null ? " and RimLogging's OnError" : ", RimLogging's OnError not found")
+                    + "; prefixes on Log.Error: " + string.Join(", ", Harmony.GetPatchInfo(error).Prefixes
+                        .Select(p => $"{p.owner} {p.PatchMethod.Name} (priority {p.priority}, returns {p.PatchMethod.ReturnType.Name})")));
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"{LogPrefix}could not patch, so {CasinoWavesPackageId}'s load errors will fail the scenarios: {ex}");
+            }
         }
 
         private static bool SkipKnownError(string __0)

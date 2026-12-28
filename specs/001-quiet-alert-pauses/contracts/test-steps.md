@@ -173,6 +173,8 @@ exactly these three messages and logs a plain message saying it was ignored as t
 - `Cannot fill dictionary because there are no keys. label=currentBosses`
 
 Every other error, this mod's included, still fails the scenario. The shipped mod has no such patch.
+RimLogging has its own prefix on `Log.Error` that does the logging, so ours has the highest priority, and the
+same filter also sits on RimLogging's `LogHooks.OnError`. The steps log one line saying what they patched.
 
 ## Pickle's own steps relied on
 
