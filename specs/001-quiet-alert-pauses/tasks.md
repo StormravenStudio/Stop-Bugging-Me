@@ -99,8 +99,9 @@ unfinished needed). [Story] = the user story in spec.md. "R1" and so on are deci
 - [x] T032 [US6] Custom steps in `Pickle/Steps/CasinoSteps.cs`
 - [x] T033 [US6] Code and security review
   - 2026-12-28: code approve with minor fixes (applied), security no issues.
-- [ ] T034 [US6] Tests in the base and Casino setups, look check, playtest upload
+- [x] T034 [US6] Tests in the base and Casino setups, look check, playtest upload
   - 2026-12-28: the game's screen was blank, so only scenarios that draw nothing could pass. Base 26 passed, 8 failed, 21 skipped; Isekai 8 passed, 4 failed; Casino 6 passed, 3 failed. All 15 failures are the options page not being drawn. Rerun all three with the screen back.
+  - 2026-12-28, screen back: base 34 passed, 0 failed, 21 skipped (Isekai and Casino scenarios); Isekai 12 passed; Casino 9 passed. Look check: 5 states, all match the layout of mockup round 1. Upload follows the merge.
 
 ## Dependencies and order
 
