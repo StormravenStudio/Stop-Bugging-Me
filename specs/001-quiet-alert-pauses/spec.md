@@ -135,6 +135,27 @@ The player adds the mod to a colony that is already running, or takes it out aga
 3. **Given** the mod and what it requires are loaded, **When** the game reaches the main menu, **Then**
    the log has no errors or warnings from this mod.
 
+### User Story 6 - The Casino Waves warning on a new map doesn't pause (Priority: P2)
+
+For players of Night Horrors: Casino Waves: on a new map (a settled camp, any map that mod hasn't seen
+yet) its red warning "Una sombra se acerca" comes up, in Spanish in every language. The game no longer
+pauses for it. Added after the first test version, at the customer's request (change request C1).
+
+**Acceptance Scenarios**:
+
+1. **Given** Casino Waves is loaded, the mod is as installed and the game is running, **When** that
+   mod sends its warning, **Then** the message and its sound come as usual and the game keeps its speed.
+2. **Given** the player has switched this alert's pause on, **When** the warning is sent, **Then** the
+   game pauses as it does without the mod.
+3. **Given** Casino Waves is loaded and the mod is as installed, **When** another major threat message
+   arrives, including one with the same title sent some other way, **Then** the game pauses.
+4. **Given** Casino Waves is loaded, **When** the player opens the mod's options, **Then** the list
+   shows the warning, with its pause switched off.
+5. **Given** Casino Waves is not loaded, **When** the game starts and the player opens the options,
+   **Then** there are no errors and the warning is not listed.
+
+---
+
 ### Edge Cases
 
 - **Something comes out of the ancient danger.** Its own alert is a separate one and pauses as before.
@@ -178,6 +199,12 @@ The player adds the mod to a colony that is already running, or takes it out aga
 - **FR-013**: The mod MUST NOT store anything in a save, and MUST be safe to add to and remove from a
   game in progress.
 - **FR-014**: Adding another alert later MUST NOT need a change to the alerts already on the list.
+- **FR-015**: When Night Horrors: Casino Waves (`walter.nighthorror`) is loaded, its new-map warning
+  MUST be on the list, start with its pause off (the customer asked for it) and follow FR-001 to
+  FR-004 and FR-007. It MUST be recognised by being sent from that mod's warning code, not by its
+  title. That mod's other messages (the blinking orb) MUST NOT be affected.
+- **FR-016**: When Casino Waves is not loaded, FR-010 applies to its alert the same way. If it is loaded
+  and its warning code can't be found, FR-012 applies.
 
 ### Key Entities
 
@@ -249,3 +276,11 @@ then, and the customer still tries the mod before it counts as finished.
 - Q: Must the mod log every alert it fails to recognise? → A: Only what it can see at start-up: a missing
   game method or a missing text. An alert that changed in another way looks like any other alert; it
   pauses, and nothing is logged.
+
+### Session 2026-12-27 (change request C1, after the first test version)
+
+- Q: What pauses on a new map? → A: Two different things. Casino Waves' warning is a "major threat"
+  message the game pauses for; the mod itself never pauses. The game's own pause on arriving at a newly
+  made map is separate and stays (FR-011) unless the customer says otherwise.
+- The owner decided to build it into this version. The row on the options page reads
+  `Night Horrors: "Una sombra se acerca" warning`, after the two existing rows, same layout.

@@ -12,15 +12,27 @@ namespace StopBuggingMe
         private const string IsekaiCreaturesPackageId = "Poupun.IsekaiCreaturesAddon";
         private const string HuntEngagedTextKey = "IsekaiCreatures.Quest.EngagedLetterText";
 
+        private const string CasinoWavesPackageId = "walter.nighthorror";
+        internal const string CasinoWarningId = "CasinoWarning";
+
+        /// <summary>The other mod's method that sends its arrival warning.</summary>
+        internal const string CasinoWarningType = "NightHorror.MapComponent_NightHorror";
+        internal const string CasinoWarningMethod = "SendArrivalLetter";
+        internal const string CasinoWarningSource = CasinoWarningType + "." + CasinoWarningMethod;
+
         private static readonly ListedAlert[] All =
         {
             // Recognised by its source: the title alone could be another mod's alert.
             new ListedAlert("AncientDanger", "SBM_AncientDanger", pausesByDefault: false, requiredPackageId: null,
-                (letter, sourceLabelKey) => sourceLabelKey == AncientDangerLabelKey),
+                (letter, source) => source == AncientDangerLabelKey),
             // Recognised by its text: the title holds the quest's name.
             new ListedAlert("IsekaiHuntEngaged", "SBM_IsekaiHuntEngaged", pausesByDefault: false,
                 requiredPackageId: IsekaiCreaturesPackageId,
-                (letter, sourceLabelKey) => HasText(letter, HuntEngagedTextKey), textKey: HuntEngagedTextKey),
+                (letter, source) => HasText(letter, HuntEngagedTextKey), textKey: HuntEngagedTextKey),
+            // Recognised by its source: the mod that sends it has fixed text and no key.
+            new ListedAlert(CasinoWarningId,"SBM_CasinoWarning", pausesByDefault: false,
+                requiredPackageId: CasinoWavesPackageId,
+                (letter, source) => source == CasinoWarningSource),
         };
 
         private static List<ListedAlert> shown;
@@ -33,11 +45,11 @@ namespace StopBuggingMe
         public static ListedAlert ById(string id) => All.FirstOrDefault(a => a.Id == id);
 
         /// <summary>The listed alert this letter is, or null.</summary>
-        internal static ListedAlert Find(Letter letter, string sourceLabelKey)
+        internal static ListedAlert Find(Letter letter, string source)
         {
             foreach (ListedAlert alert in All)
             {
-                if (alert.Matches(letter, sourceLabelKey))
+                if (alert.Matches(letter, source))
                 {
                     return alert;
                 }

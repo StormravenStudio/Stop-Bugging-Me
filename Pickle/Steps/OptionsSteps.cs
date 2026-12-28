@@ -155,6 +155,13 @@ namespace StopBuggingMe.Steps
             });
         }
 
+        [Then("the options page lists {string} below {string}")]
+        public Task ListsBelow(PickleContext ctx, string lowerKey, string upperKey)
+        {
+            return OnMain(() => ctx.Assert(Row(ctx, lowerKey).y > Row(ctx, upperKey).y,
+                $"\"{lowerKey}\" is not below \"{upperKey}\""));
+        }
+
         [Then("the options page shows the question {string}, the explanation {string} and the closing line {string} around the rows")]
         public Task TextsAroundRows(PickleContext ctx, string questionKey, string explanationKey, string closingKey)
         {

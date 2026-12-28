@@ -435,6 +435,7 @@ namespace StopBuggingMe.Steps
             Game before = await OnMain(() =>
             {
                 Game game = Current.Game;
+                CasinoLoadErrors.Install();
                 GameDataSaveLoader.LoadGame(saveName);
                 return game;
             });

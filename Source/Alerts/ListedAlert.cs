@@ -58,9 +58,9 @@ namespace StopBuggingMe
             Log.Warning($"[Stop Bugging Me] There is no text for {textKey}, so the alert {Id} pauses as usual.");
         }
 
-        /// <param name="sourceLabelKey">The label key of the map trigger's letter action that is
-        /// sending the letter, or null when it doesn't come from one.</param>
-        internal bool Matches(Letter letter, string sourceLabelKey) =>
-            !textMissing && Available && matches(letter, sourceLabelKey);
+        /// <param name="source">What is sending the letter: the label key of a map trigger's letter
+        /// action, or <see cref="AlertList.CasinoWarningSource"/>; null when it is neither.</param>
+        internal bool Matches(Letter letter, string source) =>
+            !textMissing && Available && matches(letter, source);
     }
 }

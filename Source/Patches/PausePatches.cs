@@ -12,9 +12,9 @@ namespace StopBuggingMe
     /// </summary>
     internal static class PausePatches
     {
-        /// <summary>The label key of the letter action that is running, until the first letter it
-        /// sends.</summary>
-        private static string sourceLabelKey;
+        /// <summary>What is sending a letter right now (see <see cref="ListedAlert.Matches"/>), until
+        /// the first letter it sends.</summary>
+        private static string source;
 
         /// <summary>True while a quieted letter is being received.</summary>
         private static bool quieting;
@@ -28,7 +28,15 @@ namespace StopBuggingMe
                     new[] { typeof(Letter), typeof(string), typeof(int), typeof(bool) }),
                 "LetterStack.ReceiveLetter", nameof(ReceiveLetterPrefix), nameof(ReceiveLetterFinalizer));
             Patch(harmony, AccessTools.Method(typeof(SignalAction_Letter), "DoAction", new[] { typeof(SignalArgs) }),
-                "SignalAction_Letter.DoAction", nameof(DoActionPrefix), nameof(DoActionFinalizer));
+                "SignalAction_Letter.DoAction", nameof(DoActionPrefix), nameof(SourceFinalizer));
+
+            // Another mod's method, found by name: only looked for when that mod is loaded.
+            if (AlertList.ById(AlertList.CasinoWarningId).Available)
+            {
+                Type type = AccessTools.TypeByName(AlertList.CasinoWarningType);
+                Patch(harmony, type == null ? null : AccessTools.Method(type, AlertList.CasinoWarningMethod, Type.EmptyTypes),
+                    AlertList.CasinoWarningSource, nameof(CasinoWarningPrefix), nameof(SourceFinalizer));
+            }
         }
 
         private static void Patch(Harmony harmony, MethodInfo target, string name, string prefix, string finalizer)
@@ -57,22 +65,28 @@ namespace StopBuggingMe
         private static void ReceiveLetterPrefix(Letter __0, out bool __state)
         {
             __state = quieting;
-            string source = sourceLabelKey;
-            sourceLabelKey = null;
-            quieting = ShouldQuiet(__0, source);
+            string sender = source;
+            source = null;
+            quieting = ShouldQuiet(__0, sender);
         }
 
         private static void ReceiveLetterFinalizer(bool __state) => quieting = __state;
 
         private static void DoActionPrefix(SignalAction_Letter __instance, out string __state)
         {
-            __state = sourceLabelKey;
-            sourceLabelKey = __instance.letterLabelKey;
+            __state = source;
+            source = __instance.letterLabelKey;
         }
 
-        private static void DoActionFinalizer(string __state) => sourceLabelKey = __state;
+        private static void CasinoWarningPrefix(out string __state)
+        {
+            __state = source;
+            source = AlertList.CasinoWarningSource;
+        }
 
-        private static bool ShouldQuiet(Letter letter, string source)
+        private static void SourceFinalizer(string __state) => source = __state;
+
+        private static bool ShouldQuiet(Letter letter, string sender)
         {
             try
             {
@@ -82,7 +96,7 @@ namespace StopBuggingMe
                     return false;
                 }
 
-                ListedAlert alert = AlertList.Find(letter, source);
+                ListedAlert alert = AlertList.Find(letter, sender);
                 return alert != null && !settings.MayPause(alert);
             }
             catch (Exception ex)
